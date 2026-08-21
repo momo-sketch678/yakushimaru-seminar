@@ -19,7 +19,7 @@
     ============================== */
     :root{
       /* 見出し帯 */
-      --bar-color:#8B4513; --bar-text:#fff; --bar-max:1100px; --bar-line-thin:2px;
+      --bar-color:#2d5016; --bar-text:#fff; --bar-max:1100px; --bar-line-thin:2px;
       /* カード/文字 */
       --card:#fff; --text:#333; --muted:#666;
       --shadow:0 6px 18px rgba(0,0,0,.06); --radius:14px;
@@ -58,7 +58,7 @@
       
       z-index: 9999; 
       
-      background: #8B4513; /* 薫色（茶色） */
+      background: #2d5016; /* 深緑色 */
       display: flex; align-items: center;
       padding: 0 3%; 
       box-sizing: border-box; 
@@ -76,7 +76,7 @@
     .header-nav a{
       color:#fff; text-decoration:none; font-size:16px; line-height:1.2; padding:.5rem 0;
     }
-    .header-nav a:hover{ color:#ffe4c4; }
+    .header-nav a:hover{ color:#c8e6c9; }
     
     @media (max-width:768px){
       .header-nav{ gap:16px; }
@@ -84,58 +84,37 @@
     }
 
     /* ==============================
-       トップ（オーバーレイ）
-    ============================== */
-    .teacher-top{ position:relative; width:100%; height:360px; overflow:hidden; }
-    .top-image{ width:100%; height:100%; object-fit:cover; display:block; }
-    .teacheroverlay-box{
-      position:absolute; inset:0; background:rgba(0,0,0,.6);
-      display:flex; align-items:center; justify-content:center; z-index:1;
-    }
-    .questionoverlay-text{
-      color:#fff; text-align:center; font-weight:bold; line-height:1.6;
-      font-family:"Zen Maru Gothic", sans-serif;
-    }
-
-    /* ==============================
        Hero（トップビジュアル）
     ============================== */
     .top-wrapper {
-      position:relative; width:100%; height:600px; overflow:hidden;
+      position:relative; width:100%; height:400px; overflow:hidden;
     }
     /* 画像 */
     .top-image {
       width:100%; height:100%; object-fit:cover; display:block;
     }
     .overlay-box {
-      position:absolute; inset:0 auto 0 70%;
-      width:30%; height:100%;
-      background:rgba(139,69,19,.8);
+      position:absolute; inset:0 auto 0 0;
+      width:100%; height:100%;
+      background:transparent;
       display:flex; align-items:center; justify-content:center; text-align:center;
     }
     .overlay-text {
       color:#fff; font-weight:700; line-height:1.6;
-      margin-top:5rem; padding:0 1rem;
+      margin-top:0; padding:0 1rem;
     }
-    .overlay-text .line3 { font-size:3rem; letter-spacing:.02em; }
-    .overlay-text .line1, .overlay-text .line2 { font-size:1.5rem; }
 
     @media (max-width:900px) {
-      .top-wrapper { height:480px; }
+      .top-wrapper { height:320px; }
     }
     @media (max-width:768px) {
-      .top-wrapper { height:360px; }
-      .overlay-box { left:0; width:100%; }
-      .overlay-text { margin-top:4rem; }
-      .overlay-text .line3 { font-size:2.2rem; }
-      .overlay-text .line1, .overlay-text .line2 { font-size:1.2rem; }
+      .top-wrapper { height:280px; }
     }
 
     /* ==============================
        Welcome（イントロ部分）
     ============================== */
     .welcome {
-  /* スマホ: 上下は変数or適度な余白、左右は少し狭めて文字スペースを確保 */
   padding: var(--section-pad, 2rem) 1rem; 
   text-align: center;
   animation: welcome-fade .8s ease-out both;
@@ -145,40 +124,31 @@
 .welcome-inner {
   max-width: 50em;
   margin: 0 auto;
-  width: 100%; /* 安全策として追加 */
+  width: 100%;
 }
 
 .welcome-head h1 {
-  /* スマホ: 1.8rem (約28px) 
-     PC: 2.5rem (約40px) 
-     その間は画面幅に合わせて滑らかに変化
-  */
   font-size: clamp(1.8rem, 5vw, 2.5rem);
-  color: #8B4513;
-  margin: 0 0 .8rem; /* 少し余白を増やす */
-  line-height: 1.3;  /* タイトルが2行になっても読みやすく */
+  color: #2d5016;
+  margin: 0 0 .8rem;
+  line-height: 1.3;
 }
 
 .welcome-lead {
-  /* スマホ: 1rem (16px)
-     PC: 1.25rem (20px)
-     説明文はスマホで大きすぎると安っぽくなるため調整
-  */
   font-size: clamp(1rem, 3vw, 1.25rem);
   color: #444;
   margin: 0 0 1.2rem;
-  line-height: 1.6; /* 読みやすさのために行間を確保 */
+  line-height: 1.6;
 }
 
 @keyframes welcome-fade {
-  from { opacity: 0; transform: translateY(10px); } /* 移動距離を少し増やして動きを強調 */
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
 
-/* PC向けの微調整（必要であれば） */
 @media (min-width: 768px) {
   .welcome {
-    padding: var(--section-pad, 3rem) 2rem; /* PCでは余白をゆったりと */
+    padding: var(--section-pad, 3rem) 2rem;
   }
 }
 
@@ -190,8 +160,8 @@
       margin:1.5rem auto; padding:1rem 1.5rem;
       background:var(--bar-color); color:var(--bar-text);
       position:relative; box-sizing:border-box;
-      border-top:1px solid rgba(139,69,19,.8);
-      border-bottom:1px solid rgba(139,69,19,.8);
+      border-top:1px solid rgba(45,80,22,.8);
+      border-bottom:1px solid rgba(45,80,22,.8);
     }
     .bar-title::before,
     .bar-title::after {
@@ -225,7 +195,7 @@
        Logo Section
     ============================== */
     .card { margin:0 auto 0; }
-    .logo-section { padding:3rem 1rem; } /* 変数エラー回避のため直書き */
+    .logo-section { padding:3rem 1rem; }
 
     .logo-card {
       width:900px; margin:0 auto;
@@ -237,7 +207,7 @@
     }
     .text-box { width:60%; }
     .text-box h2 {
-      font-size:1.4rem; margin:.2rem 0 1rem; color:#8B4513;
+      font-size:1.4rem; margin:.2rem 0 1rem; color:#2d5016;
     }
     .text-box p {
       line-height:1.9; font-size:1rem; color:#444; margin:0;
@@ -291,12 +261,9 @@
   </header>
 
   <section class="top-wrapper" aria-label="トップビジュアル">
-    <img src="images/homepagetop.jpg" class="top-image" alt="薬師丸ゼミのトップ画像（キャンパス風景など）" />
+    <img src="images/top-banner.jpg" class="top-image" alt="薬師丸ゼミのトップ画像" />
     <div class="overlay-box">
       <div class="overlay-text" aria-label="学部・ゼミ名">
-        <p class="line1">立教大学法学部</p>
-        <br />
-        <p class="line3">薬師丸ゼミ</p>
       </div>
     </div>
   </section>
@@ -316,16 +283,12 @@
     </section>
 
     <div class="bar-title">
-      <h2 class="bar-title__text">メッセージ</h2>
+      <h2 class="bar-title__text">ゼミについて</h2>
     </div>
-
-    <section class="theme" aria-label="ゼミ写真">
-      <img src="images/seminar-photo.jpg" class="responsive-image" alt="ゼミ活動の写真" />
-    </section>
 
     <section class="logo-section" aria-label="ゼミについて">
       <div class="card logo-card">
-        <img src="images/logo.png" alt="薬師丸ゼミロゴのイメージ" />
+        <img src="images/logo.png" alt="薬師丸ゼミロゴ" />
         <div class="text-box">
           <h2>薬師丸ゼミについて</h2>
           <p>薬師丸ゼミでは、法的課題の分析と解決策の模索を重視しています。判例研究やディベート、フィールドワークなど、多様な学習方法を通じて、実務的な法的思考を身につけることができます。</p>
