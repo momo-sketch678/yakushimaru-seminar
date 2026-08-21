@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="立教大学法学部 薬師丸ゼミのゼミ概要ページ。ゼミの目標や授業内容、授業形式などを紹介しています。" />
+  
+  <title>ゼミ概要 | 立教大学 法学部　薬師丸ゼミ</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* ==============================
+       ベース
+    ============================== */
+    :root{
+      --bar-color:#2d5016; --bar-text:#fff; --bar-max:1100px; --bar-line-thin:2px;
+      --card:#fff; --text:#333; --muted:#666;
+      --shadow:0 6px 18px rgba(0,0,0,.06); --radius:14px;
+      --wrap:min(1000px,92vw);
+      --header-h: 60px;
+    }
+
+    @media (prefers-color-scheme: dark){
+      :root{ --card:#1f1f1f; --muted:#bbb; --shadow:0 2px 10px rgba(0,0,0,.5); }
+      body{ color:#eee; background:#111; }
+    }
+
+    html, body { margin:0; padding:0; }
+    
+    body{
+      font-family:"Zen Maru Gothic", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text); 
+      background:#fffaf2;
+      padding-top: var(--header-h);
+    }
+
+    /* ==============================
+       ヘッダー/ナビ（完全固定版）
+    ============================== */
+    .site-header{
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%;
+      height: var(--header-h);
+      z-index: 9999; 
+      background: #2d5016;
+      display: flex; align-items: center;
+      padding: 0 3%; 
+      box-sizing: border-box; 
+      overflow-x: auto; 
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .site-header::-webkit-scrollbar{ display:none; } 
+
+    .header-nav{ display:flex; flex-wrap:nowrap; gap:24px; white-space:nowrap; justify-content:flex-start; }
+    .header-nav a{
+      color:#fff; text-decoration:none; font-size:16px; line-height:1.2; padding:.5rem 0;
+    }
+    .header-nav a:hover{ color:#c8e6c9; }
+    
+    @media (max-width:768px){
+      .header-nav{ gap:16px; }
+      .header-nav a{ font-size:14px; }
+    }
+
+    /* ==============================
+       ページタイトル
+    ============================== */
+    .page-header {
+      background: #2d5016;
+      color: #fff;
+      padding: 3rem 1rem;
+      text-align: center;
+      margin-top: 0;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    /* ==============================
+       メインコンテンツ
+    ============================== */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    /* セクション */
+    .section {
+      margin: 2rem 0;
+      padding: 2rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .section h2 {
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      color: #2d5016;
+      margin: 0 0 1rem 0;
+      padding-bottom: 0.8rem;
+      border-bottom: 3px solid #2d5016;
+    }
+
+    .section h3 {
+      font-size: 1.2rem;
+      color: #2d5016;
+      margin: 1.5rem 0 0.8rem 0;
+    }
+
+    .section p {
+      line-height: 1.8;
+      font-size: 1rem;
+      color: #444;
+      margin: 0 0 1rem 0;
+    }
+
+    .section ul {
+      margin: 1rem 0;
+      padding-left: 1.5rem;
+      list-style: none;
+    }
+
+    .section li {
+      line-height: 1.8;
+      margin: 0.8rem 0;
+      color: #444;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .section li:before {
+      content: "●";
+      color: #2d5016;
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* 目標ボックス */
+    .goal-box {
+      background: #f0f8f0;
+      border-left: 5px solid #2d5016;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0.5rem;
+    }
+
+    .goal-box p {
+      margin: 0.5rem 0;
+    }
+
+    /* グリッドレイアウト */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .card-item {
+      background: #f9f9f9;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border-top: 4px solid #2d5016;
+    }
+
+    .card-item h4 {
+      color: #2d5016;
+      margin: 0 0 0.8rem 0;
+      font-size: 1.1rem;
+    }
+
+    .card-item p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ==============================
+       Footer
+    ============================== */
+    .site-footer {
+      background:#333; color:#fff; text-align:center;
+      padding:1rem; margin-top:2rem;
+    }
+    .footer-sns img {
+      width:3rem; height:auto; margin:1rem; vertical-align:middle;
+    }
+    .line-icon { border-radius:50%; overflow:hidden; }
+
+    .footer-links {
+      display:flex; flex-wrap:wrap; justify-content:center;
+      gap:.8rem; margin-bottom:.5rem;
+    }
+    .footer-links a {
+      color:#fff; text-decoration:none; white-space:nowrap;
+    }
+    .footer-links a:hover { text-decoration:underline; }
+
+    .footer-copy {
+      font-size:.9rem; color:#ccc; margin:.5rem 0 0;
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <nav class="header-nav" aria-label="主要ナビゲーション">
+      <a href="index.html">トップページ</a>
+      <a href="outline.html" aria-current="page">ゼミ概要</a>
+      <a href="question.html">Q&A</a>
+      <a href="schedule.html">年度予定</a>
+      <a href="teacher.html">教員紹介</a>
+      <a href="student.html">ゼミ生紹介</a>
+      <a href="news.html">お知らせ</a>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>ゼミ概要</h1>
+  </section>
+
+  <main id="main">
+    <!-- ゼミの目標 -->
+    <section class="section">
+      <h2>ゼミの目標</h2>
+      
+      <div class="goal-box">
+        <p><strong>「法学部で学ぶことが社会とどのような形で繋がっているのか」を実践を通じて体験する</strong></p>
+      </div>
+
+      <p>法は社会規範の一つであり、「人」に対して働きかけるものです。法学部で学ぶことは、社会や人に関心を持ち、学び続けることが必要です。</p>
+
+      <p>薬師丸ゼミでは、「地域が抱える現実の問題」を素材に、法学部の学修を通じて以下の能力を育成します：</p>
+
+      <ul>
+        <li>論理的な思考力</li>
+        <li>対立する利害関係を調整する力</li>
+        <li>課題を「発見」し「解決」に導く力</li>
+        <li>実践的な問題解決能力</li>
+        <li>社会や人への関心と理解</li>
+      </ul>
+    </section>
+
+    <!-- 授業内容 -->
+    <section class="section">
+      <h2>授業内容</h2>
+
+      <h3>1. まちづくりを題材とした実践的学習</h3>
+      <p>現実社会で発生する「地域が抱える課題」を教材として、複雑な利害関係を分析・検討することで、通常の講義では得られない課題発見力や分析力を身につけます。</p>
+
+      <h3>2. 多角的な知識の習得</h3>
+      <p>まちづくりに関する基礎知識や法制度（まちづくり三法等）、中心市街地活性化、観光政策について学びます。また、少子・高齢化問題や第四次産業革命の技術革新、Society5.0などの外部環境についても理解を深めます。</p>
+
+      <h3>3. ゲストスピーカーの活用</h3>
+      <p>経済産業省、デジタル庁、農林水産省、地方自治体など、実務的な知見を持つゲストスピーカーを招き、現場の視点を学びます。</p>
+
+      <h3>4. フィールドワークと地域連携</h3>
+      <p>地方創生・地域活性化の先行事例地を対象に、ヒアリング調査を実施します。グループごとに異なるステークホルダー（行政、企業、NPO、住民など）にインタビューを行い、多角的な視点を獲得します。</p>
+
+      <h3>5. 具体的提案の作成と実行</h3>
+      <p>調査結果に基づいて、地域の人々と連携し、地域活性化に関する具体的な提言を策定・実行します。</p>
+    </section>
+
+    <!-- 授業形式 -->
+    <section class="section">
+      <h2>授業形式</h2>
+
+      <div class="grid">
+        <div class="card-item">
+          <h4>📚 講義・文献検討</h4>
+          <p>まちづくりに関する法律や理論を学び、課題解決のための分析手法を習得します。</p>
+        </div>
+
+        <div class="card-item">
+          <h4>💬 ディスカッション・ディベート</h4>
+          <p>グループで議論を重ね、複数の視点から課題を検討します。</p>
+        </div>
+
+        <div class="card-item">
+          <h4>🗣️ グループ発表</h4>
+          <p>調査結果や分析内容をグループで発表し、フィードバックを受けます。</p>
+        </div>
+
+        <div class="card-item">
+          <h4>🚗 フィールドワーク</h4>
+          <p>実際に地域を訪問し、ステークホルダーにヒアリング調査を実施します。</p>
+        </div>
+
+        <div class="card-item">
+          <h4>🏕️ ゼミ合宿</h4>
+          <p>地域での調査や研修を兼ねたゼミ合宿を実施します。</p>
+        </div>
+
+        <div class="card-item">
+          <h4>🤝 実践活動</h4>
+          <p>企業や地方自治体と連携し、イベント企画など実践的な活動に参加します。</p>
+        </div>
+      </div>
+
+      <h3>学習スタイル</h3>
+      <ul>
+        <li>対面形式で、月曜日4時限に開講</li>
+        <li>通年で4単位</li>
+        <li>グループワークが中心</li>
+        <li>授業外での準備（サブゼミ、勉強会など）が必要</li>
+      </ul>
+    </section>
+
+    <!-- 調査地域 -->
+    <section class="section">
+      <h2>調査地域</h2>
+      <p>これまでのゼミ活動では、以下のような地域を調査対象としています：</p>
+      
+      <ul>
+        <li>埼玉県川越市</li>
+        <li>埼玉県小鹿野町</li>
+        <li>東京都豊島区</li>
+        <li>その他希望に応じて新しい地域も検討</li>
+      </ul>
+
+      <p>中心市街地活性化の現状と構造を調査・分析し、具体的な地域振興策を提案します。</p>
+    </section>
+
+    <!-- ゼミの特徴 -->
+    <section class="section">
+      <h2>ゼミの特徴</h2>
+      
+      <ul>
+        <li><strong>社会人基礎力の育成：</strong>主体性、課題発見力、創造力、コミュニケーション力など、経済産業省が提唱する「社会人基礎力」をすべて習得できます。</li>
+        <li><strong>キャリア教育との連携：</strong>社会人との交流会やイベント企画を通じて、キャリアに関する学習も行います。</li>
+        <li><strong>情報発信力の強化：</strong>Facebook、SNSなどを活用した情報発信や、動画制作にも取り組みます。</li>
+        <li><strong>実践的な問題解決：</strong>「正解のない社会」での課題解決力を養います。</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-sns">
+      <a href="https://www.instagram.com/rikkyo_ykm?igsi=bnVhM2hhemsxMW9o" target="_blank" rel="noopener">
+        <img src="images/insta.png" alt="Instagram" class="insta-icon" />
+      </a>
+    </div>
+
+    <nav class="footer-links" aria-label="フッターナビゲーション">
+      <a href="index.html">トップページ</a>
+      <a href="outline.html" aria-current="page">ゼミ概要</a>
+      <a href="question.html">Q&A</a>
+      <a href="schedule.html">年度予定</a>
+      <a href="teacher.html">教員紹介</a>
+      <a href="student.html">ゼミ生紹介</a>
+      <a href="news.html">お知らせ</a>
+    </nav>
+
+    <p class="footer-copy">Copyright © Yakushimaru Seminar Rights Reserved.</p>
+  </footer>
+</body>
+</html>
